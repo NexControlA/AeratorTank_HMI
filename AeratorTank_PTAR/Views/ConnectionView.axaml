@@ -9,7 +9,7 @@
              x:DataType="vm:ConnectionViewModel">
 
     <Grid>
-        <u:Form LabelPosition="Left" LabelWidth="*" VerticalAlignment="Center" HorizontalAlignment="Center" >
+        <u:Form LabelPosition="Left" LabelWidth="*" VerticalAlignment="Center" HorizontalAlignment="Center">
             <u:FormGroup Header="Communication Settings">
                 <!-- COM Port Select -->
                 <ComboBox Width="300" u:FormItem.Label="Serial Port"
@@ -27,12 +27,13 @@
                 <ComboBox Width="300" u:FormItem.Label="Stop Bits"
                           ItemsSource="{Binding StopBits}" />
             </u:FormGroup>
-            <StackPanel Orientation="Horizontal" Spacing="15" HorizontalAlignment="Center">
-                <Button Content="Connect"/>
-                <Button Content="Disconnect"/>
+            <StackPanel Orientation="Horizontal" Spacing="17">
+                <Button Content="Connect" />
+                <Button Content="Disconnect" />
+                <Button Content="Refresh" />
             </StackPanel>
         </u:Form>
-        
+
     </Grid>
 
 </UserControl>
