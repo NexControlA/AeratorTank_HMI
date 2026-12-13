@@ -1,0 +1,102 @@
+<DrawerPage xmlns="https://github.com/avaloniaui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+            xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+            xmlns:vm="using:AeratorTank_PTAR.ViewModels"
+            xmlns:views="using:AeratorTank_PTAR.Views"
+            mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+            Header="Aerator Tank PTAR"
+            x:Class="AeratorTank_PTAR.Views.MainView"
+            x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+
+    <!-- Define your drawer header here -->
+    <DrawerPage.DrawerHeader>
+        <DockPanel Margin="10" LastChildFill="True">
+            <Label DockPanel.Dock="Bottom"
+                   FontSize="16"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center">Aerator Tank</Label>
+            <Image Source="/Assets/Icon.png"
+                   Width="150"
+                   Margin="10"
+                   Stretch="Uniform" />
+        </DockPanel>
+    </DrawerPage.DrawerHeader>
+
+    <!-- Define your drawer footer here -->
+    <DrawerPage.DrawerFooter>
+        <Grid Margin="10">
+            <Label HorizontalAlignment="Center">Avalonia</Label>
+        </Grid>
+    </DrawerPage.DrawerFooter>
+    <DrawerPage.Drawer>
+        <ListBox Name="DrawerList"
+                 SelectionMode="AlwaysSelected"
+                 SelectionChanged="DrawerList_SelectionChanged">
+            <ListBoxItem>
+                <StackPanel Spacing="15" Orientation="Horizontal">
+                    <PathIcon Data="{StaticResource HomeIcon}" />
+                    <Label VerticalAlignment="Center"
+                           FontSize="16"
+                           VerticalContentAlignment="Center"
+                           Padding="0">Home</Label>
+                </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+                <StackPanel Spacing="15" Orientation="Horizontal">
+                    <PathIcon Data="{StaticResource SettingsIcon}" />
+                    <Label VerticalAlignment="Center"
+                           FontSize="16"
+                           VerticalContentAlignment="Center"
+                           Padding="0">Settings</Label>
+                </StackPanel>
+            </ListBoxItem>
+            <ListBoxItem>
+                <StackPanel Spacing="15" Orientation="Horizontal">
+                    <Label
+                        VerticalAlignment="Center"
+                        FontSize="16"
+                        VerticalContentAlignment="Center"
+                        Padding="0">Connection</Label>
+                </StackPanel>
+            </ListBoxItem>
+        </ListBox>
+    </DrawerPage.Drawer>
+    <ContentPage Name="ContentPage">
+        <ContentPage.DataTemplates>
+            <DataTemplate x:DataType="vm:HomeViewModel">
+                <ContentPage Header="Home">
+                    <ContentPage.Icon>
+                        <PathIcon Data="{StaticResource HomeIcon}" />
+                    </ContentPage.Icon>
+                    <TextBlock Text="Welcome To Avalonia"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                </ContentPage>
+            </DataTemplate>
+            <DataTemplate x:DataType="vm:SettingsViewModel">
+                <ContentPage Header="Home">
+                    <ContentPage.Icon>
+                        <PathIcon Data="{StaticResource SettingsIcon}" />
+                    </ContentPage.Icon>
+                    <TextBox Text="{Binding Greeting}"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center" />
+                </ContentPage>
+            </DataTemplate>
+            <DataTemplate x:DataType="vm:ConnectionViewModel">
+                <ContentPage Header="Connection Settings">
+                    <ContentPage.Icon>
+                        <PathIcon Data="{StaticResource SettingsIcon}"/>
+                    </ContentPage.Icon>
+                    <views:ConnectionView/>
+                </ContentPage>
+            </DataTemplate>
+        </ContentPage.DataTemplates>
+    </ContentPage>
+</DrawerPage>

@@ -1,0 +1,11 @@
+﻿<Solution>
+  <Project Path="AeratorTank_PTAR.Android/AeratorTank_PTAR.Android.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="AeratorTank_PTAR.Browser/AeratorTank_PTAR.Browser.csproj" />
+  <Project Path="AeratorTank_PTAR.Desktop/AeratorTank_PTAR.Desktop.csproj" />
+  <Project Path="AeratorTank_PTAR.iOS/AeratorTank_PTAR.iOS.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="AeratorTank_PTAR/AeratorTank_PTAR.csproj" />
+</Solution>

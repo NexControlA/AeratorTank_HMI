@@ -1,0 +1,38 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:u="https://irihi.tech/ursa"
+             xmlns:vm="using:AeratorTank_PTAR.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AeratorTank_PTAR.Views.ConnectionView"
+             x:DataType="vm:ConnectionViewModel">
+
+    <Grid>
+        <u:Form LabelPosition="Left" LabelWidth="*" VerticalAlignment="Center" HorizontalAlignment="Center" >
+            <u:FormGroup Header="Communication Settings">
+                <!-- COM Port Select -->
+                <ComboBox Width="300" u:FormItem.Label="Serial Port"
+                          ItemsSource="{Binding BaudRate}" />
+                <!-- Baud Rate ComboBox -->
+                <ComboBox Width="300" u:FormItem.Label="Baud Rate"
+                          ItemsSource="{Binding BaudRate}" />
+                <!-- Data Length Select -->
+                <ComboBox Width="300" u:FormItem.Label="Data Length"
+                          ItemsSource="{Binding DataLength}" />
+                <!-- Parity Select -->
+                <ComboBox Width="300" u:FormItem.Label="Parity"
+                          ItemsSource="{Binding Parity}" />
+                <!-- Stop Bits Select -->
+                <ComboBox Width="300" u:FormItem.Label="Stop Bits"
+                          ItemsSource="{Binding StopBits}" />
+            </u:FormGroup>
+            <StackPanel Orientation="Horizontal" Spacing="15" HorizontalAlignment="Center">
+                <Button Content="Connect"/>
+                <Button Content="Disconnect"/>
+            </StackPanel>
+        </u:Form>
+        
+    </Grid>
+
+</UserControl>
